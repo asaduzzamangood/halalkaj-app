@@ -27,15 +27,14 @@ jobs:
             platforms;android-34
             build-tools;34.0.0
 
-      - name: Setup Gradle Wrapper
+      - name: Run Gradle Build
         run: |
-          if [ ! -f "./gradlew" ]; then
-            gradle wrapper --gradle-version 8.4 --distribution-type all
+          if [ -f "./gradlew" ]; then
+            chmod +x gradlew
+            ./gradlew assembleDebug bundleRelease --no-daemon
+          else
+            gradle assembleDebug bundleRelease --no-daemon
           fi
-          chmod +x gradlew
-
-      - name: Build Debug APK & Release AAB
-        run: ./gradlew assembleDebug bundleRelease --no-daemon
 
       - name: Upload APK & AAB Files
         uses: actions/upload-artifact@v4
