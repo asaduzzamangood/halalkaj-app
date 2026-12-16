@@ -1,4 +1,4 @@
-name: Build HalalKaj Android
+name: Build HalalKaj Android App
 
 on:
   push:
@@ -38,5 +38,7 @@ jobs:
         with:
           name: HalalKaj-App-Files
           path: |
+            build/outputs/apk/debug/*.apk
+            build/outputs/bundle/release/*.aab
             **/outputs/apk/debug/*.apk
             **/outputs/bundle/release/*.aab
