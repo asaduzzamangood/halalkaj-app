@@ -14,7 +14,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           java-version: "17"
           distribution: "temurin"
@@ -27,7 +27,9 @@ jobs:
 
       - name: Generate Gradle Wrapper
         run: |
-          gradle wrapper --gradle-version 8.4 --distribution-type all
+          if [ ! -f "./gradlew" ]; then
+            gradle wrapper --gradle-version 8.4 --distribution-type all
+          fi
           chmod +x gradlew
 
       - name: Build Debug APK & Release AAB
