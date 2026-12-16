@@ -1,4 +1,4 @@
-name: Build HalalKaj Android App
+name: Build HalalKaj Android
 
 on:
   push:
