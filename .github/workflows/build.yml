@@ -1,5 +1,3 @@
-mkdir -p .github/workflows
-cat << 'EOF' > .github/workflows/build.yml
 name: Build HalalKaj Android App
 
 on:
@@ -43,8 +41,3 @@ jobs:
           path: |
             app/build/outputs/apk/debug/*.apk
             app/build/outputs/bundle/release/*.aab
-EOF
-
-git add .github/workflows/build.yml
-git commit -m "Fix YAML indentation in build.yml workflow"
-git push origin main
