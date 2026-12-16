@@ -27,10 +27,11 @@ jobs:
             platforms;android-34
             build-tools;34.0.0
 
+      - name: Make Gradle Wrapper executable
+        run: chmod +x gradlew
+
       - name: Build Debug APK & Release AAB
-        run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug bundleRelease --no-daemon
+        run: ./gradlew assembleDebug bundleRelease --no-daemon
 
       - name: Upload APK & AAB Files
         uses: actions/upload-artifact@v4
