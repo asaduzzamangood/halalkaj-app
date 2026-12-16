@@ -22,6 +22,7 @@ import com.google.android.gms.ads.MobileAds;
 public class MainActivity extends AppCompatActivity {
 
     private static final String TARGET_URL = "https://halalkaj.com/";
+    // Google-এর অফিশিয়াল টেস্ট ব্যানার Ad Unit ID (লাইভ প্রকাশের আগে নিজের Banner Ad Unit ID বসান)
     private static final String BANNER_AD_UNIT_ID = "ca-app-pub-3940256099942544/6300978111";
 
     private WebView webView;
